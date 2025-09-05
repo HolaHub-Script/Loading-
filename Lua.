@@ -1,0 +1,73 @@
+-- LocalScript (StarterGui > ScreenGui > LocalScript)
+
+-- Disable Roblox Topbar / Home button
+pcall(function()
+	game:GetService("StarterGui"):SetCore("TopbarEnabled", false)
+end)
+
+-- Create ScreenGui
+local screenGui = Instance.new("ScreenGui")
+screenGui.IgnoreGuiInset = true -- covers whole screen
+screenGui.Parent = game.Players.LocalPlayer:WaitForChild("PlayerGui")
+
+-- Full background
+local bg = Instance.new("Frame")
+bg.Size = UDim2.new(1, 0, 1, 0)
+bg.Position = UDim2.new(0, 0, 0, 0)
+bg.BackgroundColor3 = Color3.fromRGB(20, 20, 20)
+bg.BorderSizePixel = 0
+bg.Parent = screenGui
+
+-- Title Label
+local title = Instance.new("TextLabel")
+title.Size = UDim2.new(1, 0, 0.2, 0)
+title.Position = UDim2.new(0, 0, 0.35, 0)
+title.BackgroundTransparency = 1
+title.Text = "Hola Hub is Loading..."
+title.TextColor3 = Color3.fromRGB(255, 255, 255)
+title.Font = Enum.Font.SourceSansBold
+title.TextScaled = true
+title.Parent = bg
+
+-- Progress Bar Background
+local progressBg = Instance.new("Frame")
+progressBg.Size = UDim2.new(0.6, 0, 0.05, 0)
+progressBg.Position = UDim2.new(0.2, 0, 0.55, 0)
+progressBg.BackgroundColor3 = Color3.fromRGB(70, 70, 70)
+progressBg.BorderSizePixel = 0
+progressBg.Parent = bg
+
+-- Progress Bar Fill
+local progressFill = Instance.new("Frame")
+progressFill.Size = UDim2.new(0, 0, 1, 0)
+progressFill.BackgroundColor3 = Color3.fromRGB(0, 200, 100)
+progressFill.BorderSizePixel = 0
+progressFill.Parent = progressBg
+
+-- Percentage Label
+local percent = Instance.new("TextLabel")
+percent.Size = UDim2.new(1, 0, 0.1, 0)
+percent.Position = UDim2.new(0, 0, 0.62, 0)
+percent.BackgroundTransparency = 1
+percent.Text = "0%"
+percent.TextColor3 = Color3.fromRGB(255, 255, 255)
+percent.Font = Enum.Font.SourceSans
+percent.TextScaled = true
+percent.Parent = bg
+
+-- Script Logic: Fill to 99%
+for i = 1, 99 do
+	progressFill.Size = UDim2.new(i/100, 0, 1, 0)
+	percent.Text = tostring(i) .. "%"
+	wait(0.05)
+end
+
+-- Endless at 99%
+title.Text = "Script is bypassing anti-cheat for your good experience :)"
+percent.Text = "99%"
+progressFill.Size = UDim2.new(0.99, 0, 1, 0)
+
+-- Loop to stay forever
+while true do
+	wait(1)
+end
